@@ -1,0 +1,25 @@
+﻿ID,Severity,Title,Area or user,Related test cases,Browsers confirmed,Status,Evidence,Report
+BUG-001,Low,Long login error text is cut off in Chrome and Firefox (and in Edge at 400 px width),"standard_user, login","TC-002, TC-003, TC-009, TC-010, TC-052, TC-055, TC-056, TC-061, TC-062","Chrome, Firefox (Edge only at 400 px)",Reported,evidence/BUG-001/,reports/BUG-001.md
+BUG-002,High,An order can be completed with an empty cart (two ways to reproduce),"standard_user, checkout","TC-027, TC-043","Chrome, Firefox, Edge",Reported,evidence/BUG-002/,reports/BUG-002.md
+BUG-003,Low,"Checkout form has no input validation (symbols, numbers, letters in postal code, 100+ characters)","standard_user, checkout","TC-034, TC-035, TC-036, TC-037","Chrome, Firefox, Edge",Reported,evidence/BUG-003/,reports/BUG-003.md
+BUG-004,Medium,problem_user sees the same dog image for all products,"problem_user, products",TC-044,"Chrome, Firefox, Edge",Reported,evidence/BUG-004/,reports/BUG-004.md
+BUG-005,High,"Clicking a product opens a different product's details page, or an error page, and the cart receives the product that was clicked","problem_user, products",TC-044,"Chrome, Firefox, Edge",Reported,evidence/BUG-005/,reports/BUG-005.md
+BUG-006,Medium,Sort dropdown has no effect for problem_user,"problem_user, products",TC-045,"Chrome, Firefox, Edge",Reported,evidence/BUG-006/,reports/BUG-006.md
+BUG-007,High,Add to cart does nothing for 3 of 6 products (problem_user and error_user),"problem_user and error_user, products","TC-046, TC-048","Chrome, Firefox, Edge",Reported,evidence/BUG-007/,reports/BUG-007.md
+BUG-008,Medium,Remove on the Products page does nothing (problem_user and error_user),"problem_user and error_user, products","TC-046, TC-048","Chrome, Firefox, Edge (problem_user and error_user)",Reported,evidence/BUG-008/,reports/BUG-008.md
+BUG-009,High,Text typed in Last Name goes into First Name as problem_user,"problem_user, checkout",TC-047,"Chrome, Firefox, Edge",Reported,evidence/BUG-009/,reports/BUG-009.md
+BUG-010,Medium,Last Name field does not accept typing as error_user,"error_user, checkout",TC-049,"Chrome, Firefox, Edge",Reported,evidence/BUG-010/,reports/BUG-010.md
+BUG-011,Medium,Checkout accepts an empty Last Name as error_user,"error_user, checkout",TC-049,"Chrome, Firefox, Edge",Reported,evidence/BUG-011/,reports/BUG-011.md
+BUG-012,High,"Finish button does nothing as error_user, and the console shows an error","error_user, checkout",TC-049,"Chrome, Firefox, Edge",Reported,evidence/BUG-012/,reports/BUG-012.md
+BUG-013,High,Product prices differ from standard_user and change between page loads as visual_user,"visual_user, products",TC-050,"Chrome, Firefox, Edge",Reported,evidence/BUG-013/,reports/BUG-013.md
+BUG-014,Medium,Backpack shows a dog image as visual_user,"visual_user, products",TC-050,"Chrome, Firefox, Edge",Reported,evidence/BUG-014/,reports/BUG-014.md
+BUG-015,Low,Cart icon is below the header as visual_user,"visual_user, layout",TC-050,"Chrome, Firefox, Edge",Reported,evidence/BUG-015/,reports/BUG-015.md
+BUG-016,Medium,Login takes about 5 seconds with no loading indicator as performance_glitch_user,"performance_glitch_user, login",TC-051,"Chrome, Firefox, Edge",Reported,evidence/BUG-016/,reports/BUG-016.md
+BUG-017,Low,Remove buttons stay on the Products page after Reset App State until the page is refreshed,"standard_user, menu",TC-057,"Chrome, Firefox, Edge",Reported,evidence/BUG-017/,reports/BUG-017.md
+BUG-018,Medium,Keyboard focus is not visible on any element (text fields show only the typing caret),"standard_user, keyboard","TC-058, TC-059, TC-060","Chrome, Firefox, Edge",Reported,evidence/BUG-018/,reports/BUG-018.md
+BUG-019,High,"Cart icon cannot receive the keyboard focus, so the cart cannot be opened with the keyboard","standard_user, keyboard",TC-059,"Chrome, Firefox, Edge",Reported,evidence/BUG-019/,reports/BUG-019.md
+BUG-020,n/a,Add to cart ignores the Space key (withdrawn: a Console test showed Space activates the button),"standard_user, keyboard",TC-059,n/a,Retracted,evidence/BUG-020-retracted/,reports/BUG-020.md
+BUG-021,Low,POST /products/add accepts an empty body or {} and returns 201 Created,API (Postman),TC-068,"Postman, no browser",Reported,evidence/BUG-021/,reports/BUG-021.md
+BUG-022,Low,GET /products/abc returns 404 not found instead of an invalid-id error,API (Postman),TC-071,"Postman, no browser",Reported,evidence/BUG-022/,reports/BUG-022.md
+BUG-023,Low,PUT /products/1 response is missing 11 fields that the GET response contains,API (Postman),TC-069,"Postman, no browser",Reported,evidence/BUG-023/,reports/BUG-023.md
+BUG-024,Medium,Checkout Overview page goes blank when the saved cart holds a product id that does not exist,"problem_user then standard_user, checkout",Found while checking BUG-005 (TC-044),"Chrome, Firefox, Edge",Reported,evidence/BUG-024/,reports/BUG-024.md

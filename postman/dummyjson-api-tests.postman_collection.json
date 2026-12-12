@@ -1,0 +1,448 @@
+{
+  "info": {
+    "name": "DummyJSON API tests (manual)",
+    "description": "Manual API test cases TC-063 to TC-072 against https://dummyjson.com. DummyJSON simulates POST, PUT, and DELETE and stores nothing, so a later GET shows no change. Each request description holds the expected and actual result.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "TC-063 Get one product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "description": "Expected: 200 OK, JSON body with id 1. Actual: 200 OK (347 ms)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-064 Get all products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Expected: 200 OK, a list of products. Actual: 200 OK, products, total 194, skip 0, limit 30."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-064b Get 5 products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products?limit=5",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Expected: exactly 5 products and limit 5. Actual: 5 products (ids 1 to 5)."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-065 Product that does not exist",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/999999",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "999999"
+          ]
+        },
+        "description": "Expected: 404 Not Found with a not found message. Actual: 404, message Product with id '999999' not found."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-066 Search: phone",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/search?q=phone",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "phone"
+            }
+          ]
+        },
+        "description": "Expected: 200 OK, results related to phone. Actual: 200 OK, total 23."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-066b Search: no match",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/search?q=zzzzzz",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "zzzzzz"
+            }
+          ]
+        },
+        "description": "Expected: 200 OK with an empty list. Actual: 200 OK, total 0, products empty."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-066c Search with limit",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/search?q=phone&limit=5",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "phone"
+            },
+            {
+              "key": "limit",
+              "value": "5"
+            }
+          ]
+        },
+        "description": "Expected: 5 products. Actual: 5 products, total 23."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-067 Create a product",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dummyjson.com/products/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Test Phone\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Expected: success status with a new id and the title. Actual: 201 Created, id 195."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-067b Get the created product",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/195",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "195"
+          ]
+        },
+        "description": "Expected: 404, because DummyJSON does not store new products. Actual: 404 Not Found."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-068 Create with an empty body",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dummyjson.com/products/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Assumption: 400 Bad Request. Actual: 201 Created, body {\"id\": 195}. Fail, see BUG-021."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-068b Create with {}",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dummyjson.com/products/add",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Assumption: 400 Bad Request. Actual: 201 Created, body {\"id\": 195}. Fail, see BUG-021."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-069 Update a product",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Updated title\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "description": "Expected: 200 OK with the new title and the other fields. Actual: 200 OK, 11 fields instead of 22. Fail, see BUG-023."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-069b Get the product after the update",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "description": "Expected: the original title, because the update is simulated. Actual: 200 OK, original title."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-070 Delete a product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "description": "Expected: 200 OK with isDeleted true. Actual: 200 OK, isDeleted true, deletedOn present."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-070b Get the product after the delete",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "description": "Expected: the product is still returned, because the delete is simulated. Actual: 200 OK."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-071 Invalid id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/abc",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "abc"
+          ]
+        },
+        "description": "Assumption: 400 Bad Request. Actual: 404 Not Found, message Product with id 'abc' not found. Fail, see BUG-022."
+      },
+      "response": []
+    },
+    {
+      "name": "TC-072 Headers and time",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/1",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "1"
+          ]
+        },
+        "description": "Expected: Content-Type application/json and a time under 1000 ms. Actual: application/json; charset=utf-8, 415 ms, 105 ms, 90 ms."
+      },
+      "response": []
+    }
+  ]
+}
